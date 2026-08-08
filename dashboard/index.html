@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Dashboard — ABTalks</title>
+<link rel="stylesheet" href="/assets/css/base.css" />
+<link rel="stylesheet" href="/assets/css/stack.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="/" class="logo"><span class="logo-mark">AB</span> ABTalks</a>
+    <div class="nav-right">
+      <div class="streak-pill" id="streakPill">
+        <span aria-hidden="true">🔥</span> <span id="streakVal">0</span>
+      </div>
+      <div class="avatar" id="avatarInit">A</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:22px;">
+
+  <!-- greeting -->
+  <div class="flex between center reveal in">
+    <div>
+      <p class="muted" style="font-size:13px;">Welcome back</p>
+      <h1 style="font-size:22px;margin-top:2px;" id="userName">Amit Kumar</h1>
+    </div>
+    <span class="badge badge-muted" id="trackBadge">SE Track</span>
+  </div>
+
+  <!-- streak + freeze row -->
+  <div class="panel reveal in" style="margin-top:20px;">
+    <div class="flex between center">
+      <div class="flex gap-12 center">
+        <div class="flame-scene is-cold" id="flameScene" aria-hidden="true">
+          <div class="flame"><div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div></div>
+        </div>
+        <div>
+          <div class="mono" style="font-size:26px;font-weight:700;" id="streakBig">0</div>
+          <p class="muted" style="font-size:12px;">day streak · longest <span id="longestStreak">0</span></p>
+        </div>
+      </div>
+      <div class="freeze-badge" id="freezeBadge">🛡️ 1 freeze ready</div>
+    </div>
+    <p class="muted" style="font-size:12.5px;margin-top:14px;line-height:1.5;" id="streakHint">
+      Complete today's task to light your first streak day.
+    </p>
+  </div>
+
+  <!-- today's task -->
+  <section style="margin-top:22px;">
+    <div class="eyebrow reveal in">Today's task · Day <span id="todayDayNum">2</span></div>
+    <a href="/day/12/" class="panel reveal in" style="display:block;margin-top:10px;text-decoration:none;">
+      <div class="flex between" style="align-items:flex-start;">
+        <div>
+          <div class="flex gap-8" style="margin-bottom:10px;">
+            <span class="badge badge-easy" id="todayDiff">Easy</span>
+            <span class="badge badge-muted" id="todayTime">⏱ 45 min</span>
+          </div>
+          <h3 style="font-size:18px;" id="todayTitle">Python Control Flow Mastery</h3>
+        </div>
+      </div>
+      <div class="btn btn-primary btn-block" style="margin-top:16px;">Start today's challenge →</div>
+    </a>
+  </section>
+
+  <!-- progress -->
+  <section class="reveal in" style="margin-top:26px;">
+    <div class="flex between center">
+      <div class="eyebrow" style="margin:0;">Your 60-day journey</div>
+      <span class="muted mono" style="font-size:12px;" id="dayOfTotal">Day 2 of 60</span>
+    </div>
+    <div style="height:6px;background:var(--surface-line);border-radius:99px;margin-top:12px;overflow:hidden;">
+      <div id="progressBar" style="height:100%;width:3%;background:linear-gradient(90deg,var(--violet),var(--ember));border-radius:99px;"></div>
+    </div>
+
+    <div class="day-grid" id="dayGrid" style="margin-top:18px;"></div>
+
+    <div class="flex gap-12" style="margin-top:14px;flex-wrap:wrap;font-size:11px;" id="legend">
+      <span class="flex gap-6 center muted"><i style="width:9px;height:9px;border-radius:3px;background:rgba(52,211,153,.5);display:inline-block;"></i>On time</span>
+      <span class="flex gap-6 center muted"><i style="width:9px;height:9px;border-radius:3px;background:var(--violet);display:inline-block;"></i>Today</span>
+      <span class="flex gap-6 center muted"><i style="width:9px;height:9px;border-radius:3px;background:rgba(242,85,90,.5);display:inline-block;"></i>Missed</span>
+      <span class="flex gap-6 center muted"><i style="width:9px;height:9px;border-radius:3px;background:rgba(124,108,255,.5);display:inline-block;"></i>Frozen</span>
+      <span class="flex gap-6 center muted"><i style="width:9px;height:9px;border-radius:3px;background:var(--surface-raised);display:inline-block;"></i>Upcoming</span>
+    </div>
+  </section>
+
+  <!-- stats -->
+  <section class="reveal in" style="margin-top:28px;">
+    <div class="eyebrow">Standing</div>
+    <div class="stat-grid" style="margin-top:12px;">
+      <div class="panel" style="padding:16px;">
+        <div class="mono" style="font-size:20px;font-weight:700;" id="pointsVal">0</div>
+        <p class="muted" style="font-size:11.5px;margin-top:4px;">synergy points</p>
+      </div>
+      <div class="panel" style="padding:16px;">
+        <div class="mono" style="font-size:20px;font-weight:700;" id="completedVal">0</div>
+        <p class="muted" style="font-size:11.5px;margin-top:4px;">days completed</p>
+      </div>
+      <div class="panel" style="padding:16px;">
+        <div class="mono" style="font-size:20px;font-weight:700;">—</div>
+        <p class="muted" style="font-size:11.5px;margin-top:4px;" id="rankHint">rank unlocks after day 1</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- recent activity -->
+  <section class="reveal in" style="margin-top:28px;">
+    <div class="eyebrow">Recent activity</div>
+    <div class="panel" id="activityPanel" style="margin-top:12px;"></div>
+  </section>
+
+  <div class="page-bottom-pad"></div>
+</main>
+
+<nav class="tabbar">
+  <a href="/dashboard/" class="active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/></svg>
+    Home
+  </a>
+  <a href="/day/12/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg>
+    Today
+  </a>
+  <a href="#" onclick="return false;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+    Profile
+  </a>
+</nav>
+
+<style>
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+</style>
+
+<script src="/assets/js/app.js"></script>
+<script>
+async function renderDashboard() {
+  const res = await fetch('/assets/data/mock.json');
+  const data = await res.json();
+
+  document.getElementById('userName').textContent = data.user.name;
+  document.getElementById('trackBadge').textContent = data.user.track + ' Track';
+  document.getElementById('pointsVal').textContent = data.user.points;
+
+  const streak = data.streak.current;
+  document.getElementById('streakVal').textContent = streak;
+  document.getElementById('streakBig').textContent = streak;
+  document.getElementById('longestStreak').textContent = data.streak.longest;
+  document.getElementById('freezeBadge').textContent = data.streak.freezesAvailable > 0
+    ? `🛡️ ${data.streak.freezesAvailable} freeze ready`
+    : `🛡️ freeze used on day 10`;
+
+  const flameScene = document.getElementById('flameScene');
+  if (streak > 0) flameScene.classList.remove('is-cold');
+
+  document.getElementById('streakHint').textContent = streak > 0
+    ? `You're on a ${streak}-day run — don't break it tonight.`
+    : `Complete today's task to light your first streak day.`;
+
+  const today = data.days.find(d => d.status === 'today') || data.days[1];
+  document.getElementById('todayDayNum').textContent = today.day;
+  document.getElementById('todayTitle').textContent = today.title;
+  document.getElementById('todayTime').textContent = `⏱ ${today.minutes} min`;
+  const diffEl = document.getElementById('todayDiff');
+  diffEl.textContent = today.difficulty;
+  diffEl.className = 'badge ' + (today.difficulty === 'Easy' ? 'badge-easy' : today.difficulty === 'Medium' ? 'badge-medium' : 'badge-hard');
+
+  document.getElementById('dayOfTotal').textContent = `Day ${data.progress.currentDay} of ${data.progress.totalDays}`;
+  document.getElementById('progressBar').style.width = `${(data.progress.currentDay / data.progress.totalDays) * 100}%`;
+  document.getElementById('completedVal').textContent = data.progress.completedDays;
+
+  document.getElementById('rankHint').textContent = data.user.rank
+    ? `#${data.user.rank} of ${data.user.totalStudents}`
+    : 'rank unlocks after your next submission';
+
+  document.getElementById('avatarInit').textContent = data.user.name.trim()[0] || 'A';
+
+  // recent activity: real empty-state vs populated list, driven by data
+  const activityPanel = document.getElementById('activityPanel');
+  if (!data.recentActivity || data.recentActivity.length === 0) {
+    activityPanel.style.textAlign = 'center';
+    activityPanel.style.padding = '30px 20px';
+    activityPanel.innerHTML = `
+      <div style="font-size:26px;">📭</div>
+      <h3 style="font-size:15px;margin-top:10px;">No submissions yet</h3>
+      <p class="muted" style="font-size:13px;margin-top:6px;">Complete today's task to start your public build log.</p>`;
+  } else {
+    activityPanel.innerHTML = data.recentActivity.map((a, i) => `
+      <div class="flex gap-12 center" style="padding:${i === 0 ? '0' : '14px'} 0 14px;${i > 0 ? 'border-top:1px solid var(--surface-line);' : ''}">
+        <div class="mono" style="font-size:11px;color:var(--signal);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.25);border-radius:7px;width:34px;height:34px;display:grid;place-items:center;flex:none;">${a.day}</div>
+        <div style="flex:1;min-width:0;">
+          <p style="font-size:13.5px;font-weight:500;">${a.title}</p>
+          <p class="muted" style="font-size:11.5px;margin-top:2px;">${a.when} · commit + post verified</p>
+        </div>
+      </div>`).join('');
+  }
+
+  // build 60-tile calendar
+  const grid = document.getElementById('dayGrid');
+  const byDay = {};
+  data.days.forEach(d => byDay[d.day] = d);
+  let html = '';
+  for (let i = 1; i <= data.progress.totalDays; i++) {
+    const info = byDay[i];
+    const status = info ? (info.status === 'today' ? 'today' : info.status) : (i < data.progress.currentDay ? 'missed' : 'future');
+    const label = status === 'done' ? 'On time' : status === 'today' ? 'Today' : status === 'missed' ? 'Missed' : status === 'frozen' ? 'Frozen' : 'Locked';
+    html += `<div class="day-tile" data-status="${status}">
+      <div class="day-tile-inner">
+        <div class="day-face front">${i}</div>
+        <div class="day-face back">${i}<span>${label}</span></div>
+      </div>
+    </div>`;
+  }
+  grid.innerHTML = html;
+}
+renderDashboard();
+</script>
+</body>
+</html>

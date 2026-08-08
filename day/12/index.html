@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Day 12 — Build a REST API with Flask · ABTalks</title>
+<link rel="stylesheet" href="/assets/css/base.css" />
+<link rel="stylesheet" href="/assets/css/stack.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="/dashboard/" class="logo" style="font-size:14px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      Dashboard
+    </a>
+    <span class="badge badge-muted" id="trackLabel">SE challenge</span>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:20px;">
+
+  <div class="stack-scene reveal in">
+    <div class="open-card">
+      <div class="open-card-face">
+        <div class="flex between" style="align-items:flex-start;">
+          <div>
+            <div class="hc-label mono">Day</div>
+            <div class="hc-day mono" style="font-size:32px;">12</div>
+          </div>
+          <div class="flex gap-8" style="flex-wrap:wrap;justify-content:flex-end;">
+            <span class="badge badge-medium" id="diffBadge">Medium</span>
+            <span class="badge badge-muted" id="timeBadge">⏱ 50 min</span>
+          </div>
+        </div>
+        <h1 style="font-size:23px;margin-top:16px;" id="titleEl">Build a REST API with Flask</h1>
+        <p class="muted" style="font-size:14px;margin-top:10px;line-height:1.6;" id="summaryEl"></p>
+        <div class="flex gap-8" style="margin-top:16px;">
+          <span class="badge badge-muted" id="pointsBadge">+15 SP</span>
+          <span class="badge badge-muted" id="peersBadge">1,284 building today</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- objectives -->
+  <section style="margin-top:26px;">
+    <div class="eyebrow reveal in">What to build</div>
+    <div class="panel reveal in" style="margin-top:12px;">
+      <ul class="obj-list" id="objList" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"></ul>
+    </div>
+  </section>
+
+  <!-- starter code -->
+  <section style="margin-top:24px;">
+    <div class="eyebrow reveal in">Starter snippet</div>
+    <div class="panel reveal in mono" style="margin-top:12px;padding:0;overflow:hidden;">
+      <div class="flex between center" style="padding:10px 16px;border-bottom:1px solid var(--surface-line);background:var(--surface-raised);">
+        <span class="muted" style="font-size:11.5px;">app.py</span>
+        <button class="btn btn-ghost" id="copyBtn" style="padding:5px 10px;font-size:11px;">Copy</button>
+      </div>
+      <pre id="codeBlock" style="margin:0;padding:16px;font-size:12px;line-height:1.7;overflow-x:auto;color:#c9d1ea;"></pre>
+    </div>
+  </section>
+
+  <!-- resources -->
+  <section style="margin-top:24px;">
+    <div class="eyebrow reveal in">Resources</div>
+    <div class="flex gap-8" style="margin-top:12px;flex-wrap:wrap;" id="resList"></div>
+  </section>
+
+  <!-- submission -->
+  <section style="margin-top:28px;">
+    <div class="eyebrow reveal in">Submit your proof</div>
+    <div class="panel reveal in" id="submitPanel" style="margin-top:12px;">
+
+      <div id="formView">
+        <label class="field-label">GitHub commit or repo link</label>
+        <input id="ghInput" class="field-input" type="url" placeholder="https://github.com/you/repo/commit/..." />
+
+        <label class="field-label" style="margin-top:14px;">LinkedIn post link</label>
+        <input id="liInput" class="field-input" type="url" placeholder="https://linkedin.com/posts/..." />
+
+        <p class="muted" style="font-size:12px;margin-top:10px;line-height:1.5;">
+          Both links go live on your public day card — that's what makes the proof count.
+        </p>
+
+        <button class="btn btn-primary btn-block" id="submitBtn" disabled style="margin-top:16px;">Submit today's proof</button>
+      </div>
+
+      <div id="successView" style="display:none;text-align:center;padding:8px 0;">
+        <div style="font-size:30px;">✅</div>
+        <h3 style="font-size:17px;margin-top:10px;">Day 12 logged.</h3>
+        <p class="muted" style="font-size:13px;margin-top:6px;">Your streak card just got a little taller.</p>
+        <div class="flex gap-8" style="margin-top:18px;">
+          <button class="btn btn-ghost" style="flex:1;" id="shareBtn">Copy proof card link</button>
+          <a href="/dashboard/" class="btn btn-primary" style="flex:1;">Back to dashboard</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="page-bottom-pad"></div>
+</main>
+
+<nav class="tabbar">
+  <a href="/dashboard/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/></svg>
+    Home
+  </a>
+  <a href="/day/12/" class="active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg>
+    Today
+  </a>
+  <a href="#" onclick="return false;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+    Profile
+  </a>
+</nav>
+
+<style>
+  .field-label { display:block; font-size:12.5px; font-weight:600; color:var(--mist); margin-bottom:6px; }
+  .field-input {
+    width:100%; padding:12px 14px; border-radius:10px;
+    background: var(--surface-raised); border:1px solid var(--surface-line);
+    color: var(--paper); font-size:13.5px; font-family:var(--font-mono);
+  }
+  .field-input:focus { outline:none; border-color:var(--violet); box-shadow:0 0 0 3px var(--violet-glow); }
+  .obj-list li { display:flex; gap:10px; font-size:13.5px; line-height:1.5; align-items:flex-start; }
+  .obj-list li .chk {
+    width:18px;height:18px;border-radius:5px;border:1px solid var(--surface-line);
+    background:var(--surface-raised); flex:none; margin-top:2px;
+  }
+</style>
+
+<script src="/assets/js/app.js"></script>
+<script>
+async function renderDay() {
+  const res = await fetch('/assets/data/mock.json');
+  const data = await res.json();
+  const d = data.day12;
+
+  document.getElementById('trackLabel').textContent = d.trackLabel;
+  document.getElementById('titleEl').textContent = d.title;
+  document.getElementById('summaryEl').textContent = d.summary;
+  document.getElementById('timeBadge').textContent = `⏱ ${d.minutes} min`;
+  document.getElementById('pointsBadge').textContent = `+${d.points} SP`;
+  document.getElementById('peersBadge').textContent = `${d.peers.toLocaleString()} building today`;
+  const diffBadge = document.getElementById('diffBadge');
+  diffBadge.textContent = d.difficulty;
+  diffBadge.className = 'badge ' + (d.difficulty === 'Easy' ? 'badge-easy' : d.difficulty === 'Medium' ? 'badge-medium' : 'badge-hard');
+
+  document.getElementById('objList').innerHTML = d.objectives.map(o =>
+    `<li><span class="chk"></span><span>${o}</span></li>`
+  ).join('');
+
+  document.getElementById('codeBlock').textContent = d.starter;
+
+  document.getElementById('resList').innerHTML = d.resources.map(r =>
+    `<span class="badge badge-muted">${r.label} · ${r.hint}</span>`
+  ).join('');
+
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    navigator.clipboard?.writeText(d.starter);
+    const btn = document.getElementById('copyBtn');
+    const old = btn.textContent;
+    btn.textContent = 'Copied';
+    setTimeout(() => btn.textContent = old, 1400);
+  });
+
+  const gh = document.getElementById('ghInput');
+  const li = document.getElementById('liInput');
+  const submitBtn = document.getElementById('submitBtn');
+
+  function validate() {
+    const ghOk = /^https?:\/\/(www\.)?github\.com\/.+/.test(gh.value.trim());
+    const liOk = /^https?:\/\/(www\.)?linkedin\.com\/.+/.test(li.value.trim());
+    submitBtn.disabled = !(ghOk && liOk);
+  }
+  gh.addEventListener('input', validate);
+  li.addEventListener('input', validate);
+
+  submitBtn.addEventListener('click', () => {
+    document.getElementById('formView').style.display = 'none';
+    document.getElementById('successView').style.display = 'block';
+  });
+
+  document.getElementById('shareBtn').addEventListener('click', () => {
+    navigator.clipboard?.writeText(`https://abtalks.in/proof/amit-kumar/day-12`);
+    const btn = document.getElementById('shareBtn');
+    const old = btn.textContent;
+    btn.textContent = 'Link copied';
+    setTimeout(() => btn.textContent = old, 1400);
+  });
+}
+renderDay();
+</script>
+</body>
+</html>

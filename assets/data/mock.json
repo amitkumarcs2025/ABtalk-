@@ -1,0 +1,64 @@
+{
+  "user": {
+    "name": "Amit Kumar",
+    "track": "Software Engineering",
+    "code": "6A6Q8R",
+    "startDate": "2026-07-28",
+    "points": 40,
+    "rank": null,
+    "totalStudents": 4820
+  },
+  "streak": {
+    "current": 0,
+    "longest": 2,
+    "freezesAvailable": 0,
+    "freezesUsed": 1,
+    "freezeEligibleInDays": 10
+  },
+  "recentActivity": [
+    { "day": 6, "title": "Intro to OOP: Classes & Objects", "when": "6 days ago" },
+    { "day": 2, "title": "Python Control Flow Mastery", "when": "10 days ago" },
+    { "day": 1, "title": "Python Fundamentals Refresher", "when": "11 days ago" }
+  ],
+  "progress": {
+    "totalDays": 60,
+    "completedDays": 3,
+    "currentDay": 12
+  },
+  "days": [
+    { "day": 1, "status": "done", "title": "Python Fundamentals Refresher", "difficulty": "Easy", "minutes": 30 },
+    { "day": 2, "status": "done", "title": "Python Control Flow Mastery", "difficulty": "Easy", "minutes": 45 },
+    { "day": 3, "status": "missed", "title": "Functions & Recursion Basics", "difficulty": "Easy", "minutes": 40 },
+    { "day": 4, "status": "missed", "title": "Lists, Tuples & Dictionaries", "difficulty": "Easy", "minutes": 45 },
+    { "day": 5, "status": "missed", "title": "File Handling in Python", "difficulty": "Medium", "minutes": 50 },
+    { "day": 6, "status": "done", "title": "Intro to OOP: Classes & Objects", "difficulty": "Medium", "minutes": 55 },
+    { "day": 7, "status": "missed", "title": "Weekly Build: CLI To-Do App", "difficulty": "Medium", "minutes": 60 },
+    { "day": 8, "status": "missed", "title": "Working with APIs & requests", "difficulty": "Medium", "minutes": 45 },
+    { "day": 9, "status": "missed", "title": "Intro to Git & GitHub Workflow", "difficulty": "Easy", "minutes": 35 },
+    { "day": 10, "status": "frozen", "title": "Data Structures: Stacks & Queues", "difficulty": "Medium", "minutes": 50 },
+    { "day": 11, "status": "missed", "title": "Recursion Practice: Trees", "difficulty": "Medium", "minutes": 45 },
+    { "day": 12, "status": "today", "title": "Build a REST API with Flask", "difficulty": "Medium", "minutes": 50 }
+  ],
+  "day12": {
+    "day": 12,
+    "trackLabel": "SE challenge",
+    "difficulty": "Medium",
+    "minutes": 50,
+    "points": 15,
+    "title": "Build a REST API with Flask",
+    "summary": "Stand up a small Flask service with two routes, JSON responses, and one persisted resource. This is the day most students say made APIs finally click.",
+    "objectives": [
+      "Create a Flask app with a GET /tasks and POST /tasks route",
+      "Return proper JSON responses with correct status codes",
+      "Persist tasks in-memory (a list or dict is fine — no DB needed)",
+      "Add basic error handling for a malformed request body"
+    ],
+    "resources": [
+      { "label": "Flask Quickstart", "hint": "official docs" },
+      { "label": "REST API design cheatsheet", "hint": "status codes + verbs" }
+    ],
+    "starter": "from flask import Flask, request, jsonify\n\napp = Flask(__name__)\ntasks = []\n\n@app.route(\"/tasks\", methods=[\"GET\"])\ndef get_tasks():\n    return jsonify(tasks)\n\n@app.route(\"/tasks\", methods=[\"POST\"])\ndef add_task():\n    data = request.get_json(silent=True)\n    if not data or \"title\" not in data:\n        return jsonify({\"error\": \"title is required\"}), 400\n    tasks.append(data)\n    return jsonify(data), 201",
+    "peers": 1284,
+    "avgTime": "42 min"
+  }
+}
